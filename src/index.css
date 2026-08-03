@@ -1,0 +1,819 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ===========================
+   Design Tokens from XD Spec
+   =========================== */
+:root {
+  /* Colors */
+  --color-primary-dark: #072635;
+  --color-secondary-text: #707070;
+  --color-bg-page: #F6F7F8;
+  --color-bg-card: #FFFFFF;
+  --color-bg-active: #D8FCF7;
+  --color-accent: #01F0D0;
+  --color-border: #EDEDED;
+  --color-table-header-bg: #F6F7F8;
+  --color-purple: #705AAA;
+  --color-purple-light: #CBC8D4;
+  --color-green: #0BD984;
+  --color-orange: #FF6200;
+  --color-systolic: #E66FD2;
+  --color-diastolic: #8C6FE6;
+  --color-chart-bg: #F4F0FE;
+  --color-respiratory-bg: #E0F3FA;
+  --color-temperature-bg: #FFE6E9;
+  --color-heart-bg: #FFE6F1;
+
+  /* Typography */
+  --font-family: 'Manrope', sans-serif;
+  --font-size-14: 14px;
+  --font-size-18: 18px;
+  --font-size-24: 24px;
+  --font-size-30: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --line-height-19: 19px;
+  --line-height-24: 24px;
+  --line-height-33: 33px;
+
+  /* Spacing */
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+
+  /* Borders */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 41px;
+  --radius-full: 50%;
+  --radius-header: 70px;
+}
+
+/* ===========================
+   Reset & Global
+   =========================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg-page);
+  color: var(--color-primary-dark);
+  min-height: 100vh;
+  padding: 18px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ===========================
+   Scrollbar
+   =========================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary-text);
+}
+
+/* ===========================
+   Typography Utility Classes
+   (matching XD spec exactly)
+   =========================== */
+.card-title {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-extrabold);
+  font-size: var(--font-size-24);
+  line-height: var(--line-height-33);
+  color: var(--color-primary-dark);
+}
+
+.section-title {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-18);
+  line-height: var(--line-height-24);
+  color: var(--color-primary-dark);
+  text-transform: capitalize;
+}
+
+.body-emphasized {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-primary-dark);
+}
+
+.body-secondary {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-secondary-text);
+}
+
+.body-regular {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-primary-dark);
+}
+
+/* ===========================
+   Header
+   =========================== */
+.header {
+  height: 72px;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-header);
+  padding: 0 var(--spacing-xxl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header__logo img {
+  height: 48px;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  list-style: none;
+}
+
+.header__nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 11px var(--spacing-md);
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-primary-dark);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.header__nav-item--active {
+  background-color: var(--color-accent);
+}
+
+.header__profile {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.header__doctor {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding-right: var(--spacing-md);
+  border-right: 1px solid var(--color-border);
+}
+
+.header__doctor-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.header__doctor-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.header__doctor-name {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-primary-dark);
+}
+
+.header__doctor-title {
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-secondary-text);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+/* ===========================
+   Dashboard Grid
+   =========================== */
+.dashboard {
+  display: grid;
+  grid-template-columns: 367px 1fr 367px;
+  gap: var(--spacing-xxl);
+  margin-top: 18px;
+  align-items: start;
+}
+
+/* ===========================
+   Patient List
+   =========================== */
+.patients-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 1054px;
+}
+
+.patients-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+}
+
+.patients-card__scroll {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.patient-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-lg);
+  cursor: pointer;
+  border-bottom: 1px solid #F6F7F8;
+}
+
+.patient-row:hover {
+  background-color: #F6F7F8;
+}
+
+.patient-row--active {
+  background-color: var(--color-bg-active);
+}
+
+.patient-row__left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.patient-row__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.patient-row__name {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-primary-dark);
+}
+
+.patient-row__meta {
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-secondary-text);
+  margin-top: 2px;
+}
+
+/* ===========================
+   Center Column
+   =========================== */
+.center-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+}
+
+/* ===========================
+   Diagnosis History Card
+   =========================== */
+.diagnosis-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+}
+
+.diagnosis-card__title {
+  margin-bottom: var(--spacing-xl);
+}
+
+/* ===========================
+   Blood Pressure Chart
+   =========================== */
+.bp-chart {
+  background: var(--color-chart-bg);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  display: grid;
+  grid-template-columns: 1fr 185px;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.bp-chart__main {
+  display: flex;
+  flex-direction: column;
+}
+
+.bp-chart__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.bp-chart__timeframe {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-14);
+  color: var(--color-primary-dark);
+  cursor: pointer;
+}
+
+.bp-chart__canvas {
+  height: 200px;
+  position: relative;
+}
+
+.bp-chart__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding-left: var(--spacing-md);
+  border-left: 1px solid var(--color-purple-light);
+}
+
+.bp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bp-stat__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.bp-stat__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.bp-stat__dot--systolic {
+  background-color: var(--color-systolic);
+}
+
+.bp-stat__dot--diastolic {
+  background-color: var(--color-diastolic);
+}
+
+.bp-stat__label {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-14);
+  color: var(--color-primary-dark);
+}
+
+.bp-stat__value {
+  font-weight: var(--font-weight-extrabold);
+  font-size: 22px;
+  color: var(--color-primary-dark);
+}
+
+.bp-stat__level {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-14);
+  color: var(--color-primary-dark);
+}
+
+.bp-stat__level img {
+  width: 10px;
+  height: 5px;
+}
+
+.bp-stat__divider {
+  border: none;
+  border-top: 1px solid var(--color-purple-light);
+  margin: 4px 0;
+}
+
+/* ===========================
+   Vital Cards Grid
+   =========================== */
+.vital-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 21px;
+}
+
+.vital-card {
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.vital-card--respiratory {
+  background-color: var(--color-respiratory-bg);
+}
+
+.vital-card--temperature {
+  background-color: var(--color-temperature-bg);
+}
+
+.vital-card--heart {
+  background-color: var(--color-heart-bg);
+}
+
+.vital-card__icon {
+  width: 96px;
+  height: 96px;
+}
+
+.vital-card__label {
+  font-weight: var(--font-weight-medium);
+  font-size: 16px;
+  line-height: var(--line-height-19);
+  color: var(--color-primary-dark);
+}
+
+.vital-card__value {
+  font-weight: var(--font-weight-extrabold);
+  font-size: var(--font-size-30);
+  line-height: 1;
+  color: var(--color-primary-dark);
+  margin-top: -4px;
+}
+
+.vital-card__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-14);
+  color: var(--color-primary-dark);
+}
+
+.vital-card__status img {
+  width: 10px;
+  height: 5px;
+}
+
+/* ===========================
+   Diagnostic List
+   =========================== */
+.diagnostic-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+}
+
+.diagnostic-card__title {
+  margin-bottom: var(--spacing-xl);
+}
+
+.diagnostic-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.diagnostic-table thead tr {
+  background-color: var(--color-table-header-bg);
+}
+
+.diagnostic-table th {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-primary-dark);
+  text-align: left;
+  padding: 16px var(--spacing-lg);
+}
+
+.diagnostic-table th:first-child {
+  border-top-left-radius: var(--radius-pill);
+  border-bottom-left-radius: var(--radius-pill);
+}
+
+.diagnostic-table th:last-child {
+  border-top-right-radius: var(--radius-pill);
+  border-bottom-right-radius: var(--radius-pill);
+}
+
+.diagnostic-table td {
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-primary-dark);
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid #F6F7F8;
+}
+
+/* ===========================
+   Right Column
+   =========================== */
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+}
+
+/* ===========================
+   Patient Profile
+   =========================== */
+.profile-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xxl) var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-card__avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  margin-bottom: var(--spacing-xl);
+}
+
+.profile-card__name {
+  font-weight: var(--font-weight-extrabold);
+  font-size: var(--font-size-24);
+  line-height: var(--line-height-33);
+  color: var(--color-primary-dark);
+  margin-bottom: var(--spacing-xxl);
+}
+
+.profile-card__info-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  margin-bottom: 40px;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.profile-info__icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.profile-info__label {
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-primary-dark);
+}
+
+.profile-info__value {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-primary-dark);
+  margin-top: 2px;
+}
+
+.profile-card__btn {
+  background-color: var(--color-accent);
+  color: var(--color-primary-dark);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-14);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 11px 40px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.profile-card__btn:hover {
+  opacity: 0.85;
+}
+
+/* ===========================
+   Lab Results
+   =========================== */
+.lab-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-card__title {
+  margin-bottom: var(--spacing-md);
+}
+
+.lab-card__scroll {
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px var(--spacing-md);
+  border-bottom: 1px solid #F6F7F8;
+}
+
+.lab-item:last-child {
+  border-bottom: none;
+}
+
+.lab-item__name {
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-19);
+  color: var(--color-primary-dark);
+}
+
+/* ===========================
+   Loading & Error Screens
+   =========================== */
+.loading-screen,
+.error-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: var(--spacing-md);
+  font-family: var(--font-family);
+  color: var(--color-primary-dark);
+}
+
+.error-screen h2 {
+  color: var(--color-orange);
+}
+
+/* ===========================
+   Responsive Design
+   =========================== */
+@media (max-width: 1200px) {
+  .dashboard {
+    grid-template-columns: 300px 1fr 300px;
+    gap: var(--spacing-lg);
+  }
+  .vital-cards {
+    flex-wrap: wrap;
+  }
+  .vital-card {
+    flex: 1 1 45%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+  .header {
+    flex-wrap: wrap;
+  }
+  .header__nav {
+    order: 3;
+    width: 100%;
+    margin-top: var(--spacing-md);
+    justify-content: center;
+  }
+  .patients-card, .profile-card, .lab-card, .diagnosis-card, .diagnostic-card {
+    width: 100%;
+  }
+  .patients-card__scroll {
+    max-height: 400px;
+  }
+  .bp-chart {
+    min-width: 0; /* prevent horizontal overflow from chart */
+  }
+}
+
+@media (max-width: 768px) {
+  .bp-chart {
+    flex-direction: column;
+  }
+  .bp-chart__main {
+    padding-right: 0;
+    margin-bottom: var(--spacing-md);
+    min-width: 0;
+  }
+  .bp-chart__canvas {
+    min-width: 0;
+  }
+  .bp-chart__sidebar {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--color-purple-light);
+    padding-left: 0;
+    padding-top: var(--spacing-md);
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  .bp-stat__divider {
+    width: 1px;
+    height: auto;
+    margin: 0;
+  }
+  .vital-card {
+    flex: 1 1 100%;
+  }
+  .header__nav {
+    gap: var(--spacing-sm);
+  }
+  .header__nav-item {
+    padding: var(--spacing-sm);
+    font-size: 12px;
+  }
+  /* Ensure doctor profile doesn't disappear */
+  .header__doctor {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .header__doctor-info {
+    display: none; /* hide just the text on very small screens, keep avatar */
+  }
+  .header__doctor {
+    padding-right: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 390px) {
+  .header__logo img {
+    height: 30px;
+  }
+  .diagnostic-card {
+    overflow-x: auto;
+  }
+}
+
